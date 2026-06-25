@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include "fibonacci.h"  //nho include file header fibonacci.h trung gian, nhung ko duoc phep include fibonacci.c 
 
 int main() {
 	int n;

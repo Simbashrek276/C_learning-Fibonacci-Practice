@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include "fibonacci.h" //nho include file header fibonacci.h trung gian, nhung ko duoc phep include fibonacci.c 
 
 unsigned long long get_fibonacci(int n) {
 
@@ -14,6 +15,9 @@ unsigned long long get_fibonacci(int n) {
 
 	for (i = 3; i <= n; i++) {
 		fn = so1 + so2;
+
+		printf("i=[%d], fn=[%llu], so1=[%llu], so2=[%llu]\n", i, fn, so1, so2);
+
 		so1 = so2;
 		so2 = fn;
 	}
