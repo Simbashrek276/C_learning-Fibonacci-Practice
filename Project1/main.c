@@ -1,18 +1,46 @@
 #include <stdio.h>
-#include "fibonacci.h"  //nho include file header fibonacci.h trung gian, nhung ko duoc phep include fibonacci.c 
+#include <stdbool.h>
 
-int main() {
-	int n;
+int length(char str[])
+{
+	int len = 0;
+	while (str[len] != '\0')
+	{
+		len++;
+	}
+	return len;
+}
 
-	printf("Nhap mot so n sao cho 1<=n<=100: ");
-	scanf("%d", &n);
+int main()
+{
+	char str[255];
+	char reversed_str[255];
+	bool palindrome_check = true;
 
-	while ((n < 1 || n > 100)) {
-		printf("1<= n <=100 va la so nguyen. Nhap lai: ");
-		scanf("%d", &n);
+	printf("Enter a string: ");
+	scanf("%255s", str);
+
+	int len_string = length(str);
+
+	//tao string dao nguoc
+	for (int i = 0; i < len_string; i++)
+	{
+		reversed_str[i] = str[len_string - 1 - i];
+	}
+	reversed_str[len_string] = '\0';
+
+	for (int i = 0; i < len_string; i++) {
+		if (reversed_str[i] != str[i]) {
+			palindrome_check = false;
+			break;
+		}
 	}
 
-	unsigned long long fib = get_fibonacci(n);
-
-	printf("So Fibonacci thu %d la: %llu\n", n, fib);
+	if (palindrome_check) {
+		printf("The string is a palindrome.\n");
+	}
+	else {
+		printf("the string is not a palindrome.\n");
+		printf("the reversed string is: %s\n", reversed_str);
+	}
 }
