@@ -20,7 +20,7 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="fibonacci.h">
+    <ClInclude Include="pratice.c">
       <Filter>Source Files</Filter>
     </ClInclude>
   </ItemGroup>
