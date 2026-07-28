@@ -28,36 +28,6 @@ void addNode(Node** head, int score) {
     current -> next = newNode;
 }
 
-int deleteNode(Node** head, int n)
-{
-    Node* newNode = head;
-    Node* prevNode = NULL;
-    Node* nextNode = NULL;
-    Node* temp = NULL;
-
-    int max_length = 0;
-
-    while (newNode != NULL)
-    {
-        newNode = newNode->next;
-        max_length++;
-    }
-    if (n < 0 || n > max_length)
-    {
-        printf("Error: n should be 1..%d\n", max_length);
-        return -1;
-    }
-    for (int i = 0; i <= n; i++) // Node0: [8, next1] Node1: [9, next2] Node2: [7, next3] --> if n = 1 -->
-    {
-        newNode = newNode->next;
-        temp = newNode; //temp now holds next2
-
-
-
-
-    }
-}
-
 int deleteNode2(Node** head, int n)
 {
     Node* current = *head;
@@ -80,6 +50,31 @@ int deleteNode2(Node** head, int n)
     free(temp);
 }
 
+void findScore(Node* head, int value)
+{
+    int index = 0;
+    int found = 0;
+    int total = 0;
+
+    while (head != NULL)
+    {
+        if (head->score == value)
+        {
+            printf("score 8 found at index %d\n", index);
+            found = 1;
+            total++;
+        }
+        head = head->next;
+        index++;
+    }
+
+    if (!found)
+    {
+        printf("No score is 8\n");
+    }
+    printf("Total score of %d found: %d\n", value, total);
+}
+
 void printList(Node* head)
 {
     Node* newNode = head;
@@ -100,10 +95,13 @@ int main() {
     addNode(&head, 7);
     addNode(&head, 6);
     addNode(&head, 5);
+    addNode(&head, 8);
 
+    //printList(head);
+    //deleteNode2(&head, 0);
     printList(head);
-    deleteNode2(&head, 0);
-    printList(head);
+
+    findScore(head, 8);
 
     return 0;
 }
